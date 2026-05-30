@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>New Client — OneClick Travel CRM</title>
+  <%- include('partials/head') %>
+</head>
+<body class="crm-body">
+  <div class="crm-layout">
+    <%- include('partials/sidebar', { page: 'customers', user: user }) %>
+
+    <div class="crm-main">
+      <%- include('partials/topbar', {
+        title: 'New Client',
+        breadcrumb: [
+          { label: 'Home', href: '/dashboard' },
+          { label: 'Customers', href: '/customers' },
+          { label: 'New Client' }
+        ]
+      }) %>
+
+      <div class="crm-content">
+        <div class="form-page">
+
+          <div class="form-page-header">
+            <div class="form-page-icon">
+              <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/><path d="M19 8v6M22 11h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h2 class="form-page-title">Register New Client</h2>
+              <p class="form-page-sub">Fill in the client's contact details to add them to the CRM.</p>
+            </div>
+          </div>
+
+          <% if (error) { %>
+            <div class="form-alert error">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <%= error %>
+            </div>
+          <% } %>
+
+          <form method="POST" action="/customers" class="form-body">
+
+            <!-- Contact Info -->
+            <div class="form-section">
+              <div class="form-section-header">
+                <span class="form-section-num">1</span>
+                <div>
+                  <div class="form-section-title">Contact Information</div>
+                  <div class="form-section-sub">Basic details for reaching the client</div>
+                </div>
+              </div>
+              <div class="form-section-fields">
+                <div class="form-row">
+                  <div class="form-field required">
+                    <label>Full Name</label>
+                    <input type="text" name="name" placeholder="e.g. Sarah Lambert" required />
+                  </div>
+                  <div class="form-field required">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="e.g. sarah@email.com" required />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone" placeholder="e.g. +44 7911 123456" />
+                  </div>
+                  <div class="form-field">
+                    <!-- spacer -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Location -->
+            <div class="form-section">
+              <div class="form-section-header">
+                <span class="form-section-num">2</span>
+                <div>
+                  <div class="form-section-title">Location</div>
+                  <div class="form-section-sub">Where is the client based?</div>
+                </div>
+              </div>
+              <div class="form-section-fields">
+                <div class="form-row">
+                  <div class="form-field">
+                    <label>Country</label>
+                    <select name="country">
+                      <option value="">Select country…</option>
+                      <option>United Kingdom</option>
+                      <option>United States</option>
+                      <option>Germany</option>
+                      <option>France</option>
+                      <option>Italy</option>
+                      <option>Spain</option>
+                      <option>UAE</option>
+                      <option>Saudi Arabia</option>
+                      <option>Australia</option>
+                      <option>Canada</option>
+                      <option>Netherlands</option>
+                      <option>Poland</option>
+                      <option>Russia</option>
+                      <option>Turkey</option>
+                      <option>India</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label>City</label>
+                    <input type="text" name="city" placeholder="e.g. London" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="form-section">
+              <div class="form-section-header">
+                <span class="form-section-num">3</span>
+                <div>
+                  <div class="form-section-title">Notes & Preferences</div>
+                  <div class="form-section-sub">Any travel preferences, allergies, or special requirements</div>
+                </div>
+              </div>
+              <div class="form-section-fields">
+                <div class="form-field full-width">
+                  <label>Notes</label>
+                  <textarea name="notes" rows="4" placeholder="e.g. Prefers window seats, vegetarian meals, travelling with young children…"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="form-actions">
+              <a href="/customers" class="btn-secondary">Cancel</a>
+              <button type="submit" class="btn-primary">
+                <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/><path d="M19 8v6M22 11h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                Save Client
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

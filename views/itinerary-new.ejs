@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>New Itinerary — OneClick Travel CRM</title>
+  <%- include('partials/head') %>
+</head>
+<body class="crm-body">
+  <div class="crm-layout">
+    <%- include('partials/sidebar', { page: 'itineraries', user: user }) %>
+
+    <div class="crm-main">
+      <%- include('partials/topbar', {
+        title: 'New Itinerary',
+        breadcrumb: [
+          { label: 'Home', href: '/dashboard' },
+          { label: 'Itineraries', href: '/itineraries' },
+          { label: 'New Itinerary' }
+        ]
+      }) %>
+
+      <div class="crm-content">
+        <div class="form-page">
+
+          <div class="form-page-header">
+            <div class="form-page-icon">
+              <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 12h6M9 16h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h2 class="form-page-title">Generate Itinerary</h2>
+              <p class="form-page-sub">Set up the trip details. You can add flights, hotels, and transfers after saving.</p>
+            </div>
+          </div>
+
+          <% if (error) { %>
+            <div class="form-alert error">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <%= error %>
+            </div>
+          <% } %>
+
+          <form method="POST" action="/itineraries" class="form-body">
+
+            <!-- Client -->
+            <div class="form-section">
+              <div class="form-section-header">
+                <span class="form-section-num">1</span>
+                <div>
+                  <div class="form-section-title">Client</div>
+                  <div class="form-section-sub">Who is this itinerary for?</div>
+                </div>
+              </div>
+              <div class="form-section-fields">
+                <% if (selectedCustomer) { %>
+                  <input type="hidden" name="customerId" value="<%= selectedCustomer._id %>" />
+                  <div class="selected-customer-card">
+                    <div class="sel-cust-avatar">
+                      <%= selectedCustomer.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2) %>
+                    </div>
+                    <div class="sel-cust-info">
+                      <div class="sel-cust-name"><%= selectedCustomer.name %></div>
+                      <div class="sel-cust-email"><%= selectedCustomer.email %></div>
+                    </div>
+                    <a href="/itineraries/new" class="sel-cust-change">Change</a>
+                  </div>
+                <% } else { %>
+                  <div class="form-field required">
+                    <label>Select Client</label>
+                    <% if (customers.length === 0) { %>
+                      <div class="form-alert" style="margin:0">
+                        No clients yet. <a href="/customers/new" style="color:var(--primary);font-weight:600">Add a client first →</a>
+                      </div>
+                    <% } else { %>
+                      <select name="customerId" required>
+                        <option value="">Choose a client…</option>
+                        <% customers.forEach(function(c) { %>
+                          <option value="<%= c._id %>"><%= c.name %> — <%= c.email %></option>
+                        <% }) %>
+                      </select>
+                    <% } %>
+                  </div>
+                <% } %>
+              </div>
+            </div>
+
+            <!-- Trip Details -->
+            <div class="form-section">
+              <div class="form-section-header">
+                <span class="form-section-num">2</span>
+                <div>
+                  <div class="form-section-title">Trip Details</div>
+                  <div class="form-section-sub">Origin, destination, and travel dates</div>
+                </div>
+              </div>
+              <div class="form-section-fields">
+                <div class="form-row">
+                  <div class="form-field required">
+                    <label>Departure City / Airport</label>
+                    <input type="text" name="origin" placeholder="e.g. London (LHR)" required />
+                  </div>
+                  <div class="form-field required">
+                    <label>Destination</label>
+                    <input type="text" name="destination" placeholder="e.g. Paris, France" required />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-field required">
+                    <label>Departure Date</label>
+                    <input type="date" name="travelDate" required />
+                  </div>
+                  <div class="form-field">
+                    <label>Return Date <span class="field-optional">(optional)</span></label>
+                    <input type="date" name="returnDate" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Passengers -->
+            <div class="form-section">
+              <div class="form-section-header">
+                <span class="form-section-num">3</span>
+                <div>
+                  <div class="form-section-title">Passengers</div>
+                  <div class="form-section-sub">How many people are travelling?</div>
+                </div>
+              </div>
+              <div class="form-section-fields">
+                <div class="form-row form-row--narrow">
+                  <div class="form-field">
+                    <label>Adults</label>
+                    <div class="number-input-wrap">
+                      <button type="button" class="num-btn" onclick="step('adults',-1)">−</button>
+                      <input type="number" id="adults" name="adults" value="1" min="1" max="20" />
+                      <button type="button" class="num-btn" onclick="step('adults',1)">+</button>
+                    </div>
+                  </div>
+                  <div class="form-field">
+                    <label>Children <span class="field-optional">(under 12)</span></label>
+                    <div class="number-input-wrap">
+                      <button type="button" class="num-btn" onclick="step('children',-1)">−</button>
+                      <input type="number" id="children" name="children" value="0" min="0" max="20" />
+                      <button type="button" class="num-btn" onclick="step('children',1)">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Platform -->
+            <div class="form-section">
+              <div class="form-section-header">
+                <span class="form-section-num">4</span>
+                <div>
+                  <div class="form-section-title">Booking Platform</div>
+                  <div class="form-section-sub">Which platform will be used to source this trip?</div>
+                </div>
+              </div>
+              <div class="form-section-fields">
+                <div class="platform-cards">
+                  <label class="platform-card">
+                    <input type="radio" name="platform" value="TBO" checked />
+                    <div class="pc-body">
+                      <div class="pc-logo tbo-logo">TBO</div>
+                      <div class="pc-name">TBO Holidays</div>
+                      <div class="pc-desc">Flights, hotels & packages</div>
+                    </div>
+                    <div class="pc-check">
+                      <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                  </label>
+                  <label class="platform-card">
+                    <input type="radio" name="platform" value="Wizzair" />
+                    <div class="pc-body">
+                      <div class="pc-logo wizz-logo">WZ</div>
+                      <div class="pc-name">Wizzair</div>
+                      <div class="pc-desc">Low-cost European flights</div>
+                    </div>
+                    <div class="pc-check">
+                      <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                  </label>
+                  <label class="platform-card">
+                    <input type="radio" name="platform" value="Amadeus" />
+                    <div class="pc-body">
+                      <div class="pc-logo grey-logo">AM</div>
+                      <div class="pc-name">Amadeus</div>
+                      <div class="pc-desc">GDS — global inventory</div>
+                    </div>
+                    <div class="pc-check">
+                      <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                  </label>
+                  <label class="platform-card">
+                    <input type="radio" name="platform" value="Other" />
+                    <div class="pc-body">
+                      <div class="pc-logo grey-logo">…</div>
+                      <div class="pc-name">Other</div>
+                      <div class="pc-desc">Manually managed</div>
+                    </div>
+                    <div class="pc-check">
+                      <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Budget & Notes -->
+            <div class="form-section">
+              <div class="form-section-header">
+                <span class="form-section-num">5</span>
+                <div>
+                  <div class="form-section-title">Budget & Notes</div>
+                  <div class="form-section-sub">Optional client budget and any special requirements</div>
+                </div>
+              </div>
+              <div class="form-section-fields">
+                <div class="form-row">
+                  <div class="form-field">
+                    <label>Client Budget (USD) <span class="field-optional">(optional)</span></label>
+                    <div class="input-prefix-wrap">
+                      <span class="input-prefix">$</span>
+                      <input type="number" name="budget" placeholder="0.00" min="0" step="0.01" />
+                    </div>
+                  </div>
+                  <div class="form-field"><!-- spacer --></div>
+                </div>
+                <div class="form-field full-width">
+                  <label>Internal Notes <span class="field-optional">(optional)</span></label>
+                  <textarea name="notes" rows="3" placeholder="e.g. Client wants direct flights only, needs airport lounge access…"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="form-actions">
+              <a href="/itineraries" class="btn-secondary">Cancel</a>
+              <button type="submit" class="btn-primary">
+                <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                Create Itinerary
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function step(id, delta) {
+      const el = document.getElementById(id);
+      const min = parseInt(el.min) || 0;
+      const max = parseInt(el.max) || 99;
+      el.value = Math.min(max, Math.max(min, (parseInt(el.value) || 0) + delta));
+    }
+    document.querySelectorAll('.platform-card input[type=radio]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        document.querySelectorAll('.platform-card').forEach(c => c.classList.remove('selected'));
+        radio.closest('.platform-card').classList.add('selected');
+      });
+    });
+    // Mark default selected on load
+    document.querySelector('.platform-card input:checked')?.closest('.platform-card').classList.add('selected');
+  </script>
+</body>
+</html>

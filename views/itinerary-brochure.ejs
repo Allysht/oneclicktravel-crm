@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= itinerary.destination %> — Travel Proposal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/brochure.css" />
+</head>
+<body>
+
+  <!-- ── Action bar (screen only, hidden on print) ───────────────── -->
+  <div class="action-bar no-print">
+    <a href="/itineraries/<%= itinerary._id %>" class="ab-back">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Back to Itinerary
+    </a>
+    <div class="ab-right">
+      <div class="ab-hint">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Select "Save as PDF" in the print dialog
+      </div>
+      <button class="ab-print-btn" onclick="triggerPrint()">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="14" width="12" height="8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Download PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Brochure ────────────────────────────────────────────────── -->
+  <div class="brochure" id="brochure">
+
+    <!-- Cover -->
+    <div class="bc-cover">
+      <div class="bc-cover-orbs">
+        <div class="cover-orb cover-orb-1"></div>
+        <div class="cover-orb cover-orb-2"></div>
+      </div>
+      <div class="bc-cover-inner">
+        <div class="bc-agency">
+          <div class="bc-agency-logo">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span>OneClick Travel CRM</span>
+        </div>
+        <div class="bc-cover-label">TRAVEL ITINERARY PROPOSAL</div>
+        <div class="bc-destination">
+          <div class="bc-dest-name"><%= itinerary.destination.split(',')[0].toUpperCase() %></div>
+          <% if (itinerary.destination.includes(',')) { %>
+            <div class="bc-dest-country"><%= itinerary.destination.split(',').slice(1).join(',').trim() %></div>
+          <% } %>
+        </div>
+        <div class="bc-cover-dates">
+          <%= itinerary.travelDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) %>
+          <% if (itinerary.returnDate) { %>
+            &nbsp;—&nbsp;<%= itinerary.returnDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) %>
+          <% } %>
+        </div>
+        <div class="bc-cover-pax">
+          <%= itinerary.adults %> Adult<%= itinerary.adults !== 1 ? 's' : '' %>
+          <% if (itinerary.children > 0) { %> &nbsp;·&nbsp; <%= itinerary.children %> Child<%= itinerary.children !== 1 ? 'ren' : '' %><% } %>
+        </div>
+      </div>
+      <div class="bc-cover-meta">
+        <div class="bc-meta-item">
+          <div class="bc-meta-label">Prepared for</div>
+          <div class="bc-meta-val"><%= itinerary.customer.name %></div>
+        </div>
+        <div class="bc-meta-item">
+          <div class="bc-meta-label">Reference</div>
+          <div class="bc-meta-val mono">IT-<%= itinerary._id.toString().slice(-6).toUpperCase() %></div>
+        </div>
+        <div class="bc-meta-item">
+          <div class="bc-meta-label">Issued</div>
+          <div class="bc-meta-val"><%= new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) %></div>
+        </div>
+        <div class="bc-meta-item">
+          <div class="bc-meta-label">Platform</div>
+          <div class="bc-meta-val"><%= itinerary.platform %></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Route banner -->
+    <div class="bc-route-banner">
+      <div class="bc-route-point">
+        <div class="bc-route-city"><%= itinerary.origin %></div>
+        <div class="bc-route-label">Departure</div>
+      </div>
+      <div class="bc-route-line">
+        <svg width="60" height="20" fill="none" viewBox="0 0 60 20"><path d="M0 10h54M46 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="bc-route-type"><%= itinerary.returnDate ? 'Roundtrip' : 'One-way' %></span>
+      </div>
+      <div class="bc-route-point bc-route-right">
+        <div class="bc-route-city"><%= itinerary.destination %></div>
+        <div class="bc-route-label">Destination</div>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="bc-body">
+
+      <%
+        const sectionDefs = [
+          { key: 'flight',   label: 'Flights',                  icon: 'flight'    },
+          { key: 'hotel',    label: 'Accommodation',             icon: 'hotel'     },
+          { key: 'transfer', label: 'Transfers',                 icon: 'transfer'  },
+          { key: 'activity', label: 'Experiences & Dining',      icon: 'activity'  },
+        ];
+      %>
+
+      <% sectionDefs.forEach(function(sec) { %>
+        <% if (grouped[sec.key] && grouped[sec.key].length > 0) { %>
+          <div class="bc-section">
+
+            <div class="bc-section-header">
+              <div class="bc-section-icon bc-icon--<%= sec.key %>">
+                <% if (sec.key === 'flight') { %>
+                  <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0011 2v0a1.5 1.5 0 00-1.5 1.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <% } else if (sec.key === 'hotel') { %>
+                  <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><polyline points="9 22 9 12 15 12 15 22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <% } else if (sec.key === 'transfer') { %>
+                  <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M16 8h4l3 3v5h-7V8z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="5.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="18.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+                <% } else { %>
+                  <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <% } %>
+              </div>
+              <h2 class="bc-section-title"><%= sec.label %></h2>
+              <span class="bc-section-count"><%= grouped[sec.key].length %> item<%= grouped[sec.key].length !== 1 ? 's' : '' %></span>
+            </div>
+
+            <div class="bc-items">
+              <% grouped[sec.key].forEach(function(item) {
+                const parts = item.description.split(' | ').map(p => p.trim());
+                const mainTitle = parts[0];
+                const details = parts.slice(1);
+              %>
+                <div class="bc-item">
+                  <div class="bc-item-left">
+                    <div class="bc-item-title"><%= mainTitle %></div>
+                    <% if (details.length > 0) { %>
+                      <div class="bc-item-details">
+                        <% details.forEach(function(d) { %><span class="bc-detail-pill"><%= d %></span><% }) %>
+                      </div>
+                    <% } %>
+                    <% if (item.date) { %>
+                      <div class="bc-item-date">
+                        <svg width="11" height="11" fill="none" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/></svg>
+                        <%= new Date(item.date).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) %>
+                      </div>
+                    <% } %>
+                    <% if (item.notes) { %>
+                      <div class="bc-item-notes"><%= item.notes %></div>
+                    <% } %>
+                  </div>
+                  <div class="bc-item-price">
+                    <div class="bc-price-val">$<%= (item.price || 0).toLocaleString() %></div>
+                    <div class="bc-price-label">USD</div>
+                  </div>
+                </div>
+              <% }) %>
+            </div>
+
+          </div>
+        <% } %>
+      <% }) %>
+
+      <!-- If no items yet -->
+      <% if (itinerary.items.length === 0) { %>
+        <div class="bc-empty">
+          <svg width="36" height="36" fill="none" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <p>No itinerary items have been added yet.</p>
+          <a href="/itineraries/<%= itinerary._id %>" class="bc-empty-link">Add items to the itinerary →</a>
+        </div>
+      <% } %>
+
+      <!-- Investment summary -->
+      <% if (itinerary.items.length > 0) { %>
+        <div class="bc-summary">
+          <h2 class="bc-summary-title">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Investment Summary
+          </h2>
+          <div class="bc-summary-table">
+            <% sectionDefs.forEach(function(sec) { %>
+              <% if (grouped[sec.key] && grouped[sec.key].length > 0) { %>
+                <div class="bc-summary-row">
+                  <span class="bc-sum-label"><%= sec.label %> <span class="bc-sum-count">(<%= grouped[sec.key].length %>)</span></span>
+                  <span class="bc-sum-val">$<%= costByType[sec.key].toLocaleString() %></span>
+                </div>
+              <% } %>
+            <% }) %>
+            <div class="bc-summary-total">
+              <span>Total Investment</span>
+              <span>$<%= itinerary.totalCost.toLocaleString() %></span>
+            </div>
+            <% if (itinerary.budget) { %>
+              <div class="bc-summary-budget">
+                <span>Approved Budget</span>
+                <span>$<%= itinerary.budget.toLocaleString() %></span>
+              </div>
+            <% } %>
+          </div>
+          <p class="bc-summary-note">All prices are in USD and include applicable fees. Final pricing subject to confirmation at time of booking.</p>
+        </div>
+      <% } %>
+
+    </div><!-- /bc-body -->
+
+    <!-- Footer -->
+    <div class="bc-footer">
+      <div class="bc-footer-brand">
+        <div class="bc-footer-logo">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="bc-footer-name">OneClick Travel CRM</div>
+          <div class="bc-footer-tagline">Your journey, our expertise</div>
+        </div>
+      </div>
+      <div class="bc-footer-meta">
+        <div>Prepared by <strong><%= user.name %></strong></div>
+        <div><%= user.email %></div>
+        <div class="bc-footer-ref">Ref: IT-<%= itinerary._id.toString().slice(-6).toUpperCase() %> &nbsp;·&nbsp; This proposal is valid for 14 days from the issue date.</div>
+      </div>
+    </div>
+
+  </div><!-- /brochure -->
+
+<script>
+  function triggerPrint() {
+    document.body.classList.add('is-printing');
+    window.print();
+  }
+  window.addEventListener('afterprint', () => {
+    document.body.classList.remove('is-printing');
+  });
+  <% if (autoprint) { %>
+  window.addEventListener('load', () => { setTimeout(triggerPrint, 600); });
+  <% } %>
+</script>
+</body>
+</html>

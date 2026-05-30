@@ -1,0 +1,425 @@
+/* ── Reset & Base ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --brand:         #4F46E5;
+  --brand-dark:    #312E81;
+  --brand-light:   #818CF8;
+  --text:          #0F172A;
+  --text-muted:    #64748B;
+  --text-light:    #94A3B8;
+  --border:        #E2E8F0;
+  --bg:            #F1F5F9;
+  --surface:       #FFFFFF;
+  --success:       #10B981;
+  --warning:       #F59E0B;
+  --radius:        10px;
+  --shadow:        0 4px 30px rgba(15,23,42,0.10);
+  --shadow-lg:     0 12px 60px rgba(15,23,42,0.15);
+}
+
+html { font-size: 15px; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+a { color: var(--brand); text-decoration: none; }
+.mono { font-family: 'SF Mono', 'Fira Code', monospace; }
+
+
+/* ── Action bar ───────────────────────────────────────────────────── */
+.action-bar {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding: 0.75rem 2rem;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.ab-back {
+  display: flex; align-items: center; gap: 0.45rem;
+  font-size: 0.85rem; font-weight: 600; color: var(--text-muted);
+  transition: color 0.15s;
+}
+.ab-back:hover { color: var(--brand); }
+
+.ab-right { display: flex; align-items: center; gap: 1rem; }
+
+.ab-hint {
+  display: flex; align-items: center; gap: 0.4rem;
+  font-size: 0.78rem; color: var(--text-muted);
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 20px; padding: 0.3rem 0.75rem;
+}
+
+.ab-print-btn {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.5rem 1.1rem;
+  background: var(--brand); color: #fff;
+  border: none; border-radius: var(--radius);
+  font-size: 0.875rem; font-weight: 700;
+  cursor: pointer; transition: background 0.15s;
+  font-family: inherit;
+}
+.ab-print-btn:hover { background: var(--brand-dark); }
+
+
+/* ── Brochure wrapper ─────────────────────────────────────────────── */
+.brochure {
+  max-width: 820px;
+  margin: 2rem auto 4rem;
+  background: var(--surface);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+
+/* ── Cover ────────────────────────────────────────────────────────── */
+.bc-cover {
+  background: linear-gradient(140deg, #0C0A2E 0%, #1E1B73 45%, #3730A3 75%, #4F46E5 100%);
+  padding: 3rem 3rem 2.5rem;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.bc-cover-orbs { position: absolute; inset: 0; pointer-events: none; }
+.cover-orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(80px); opacity: 0.18;
+}
+.cover-orb-1 { width: 420px; height: 420px; background: #818CF8; top: -120px; right: -100px; }
+.cover-orb-2 { width: 300px; height: 300px; background: #6EE7B7; bottom: -80px; left: -60px; }
+
+.bc-cover-inner { position: relative; z-index: 1; }
+
+.bc-agency {
+  display: flex; align-items: center; gap: 0.65rem;
+  font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 1.5rem;
+}
+.bc-agency-logo {
+  width: 30px; height: 30px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.bc-cover-label {
+  font-size: 0.7rem; font-weight: 800;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 1rem;
+}
+
+.bc-destination { margin-bottom: 1.1rem; }
+.bc-dest-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 4rem; font-weight: 900; line-height: 1;
+  letter-spacing: -0.02em; color: #fff;
+}
+.bc-dest-country {
+  font-size: 1rem; font-weight: 400;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  margin-top: 0.35rem;
+}
+
+.bc-cover-dates {
+  font-size: 1rem; font-weight: 500; color: rgba(255,255,255,0.75);
+  margin-bottom: 0.35rem;
+}
+.bc-cover-pax {
+  font-size: 0.85rem; color: rgba(255,255,255,0.5);
+}
+
+.bc-cover-meta {
+  position: relative; z-index: 1;
+  display: flex; gap: 0; flex-wrap: wrap;
+  margin-top: 2rem;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.bc-meta-item {
+  flex: 1; padding: 0.85rem 1.1rem;
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+.bc-meta-item:last-child { border-right: none; }
+.bc-meta-label {
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 0.3rem;
+}
+.bc-meta-val {
+  font-size: 0.88rem; font-weight: 700; color: #fff;
+}
+
+
+/* ── Route banner ─────────────────────────────────────────────────── */
+.bc-route-banner {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 1.1rem 3rem;
+  display: flex; align-items: center; gap: 1.5rem;
+}
+.bc-route-point { min-width: 0; }
+.bc-route-right { text-align: right; }
+.bc-route-city  { font-size: 1.1rem; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+.bc-route-label { font-size: 0.7rem; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+.bc-route-line  {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; gap: 0.2rem; color: var(--text-muted);
+}
+.bc-route-type  { font-size: 0.68rem; color: var(--text-light); font-weight: 500; }
+
+
+/* ── Body ─────────────────────────────────────────────────────────── */
+.bc-body { padding: 2.5rem 3rem; display: flex; flex-direction: column; gap: 2rem; }
+
+
+/* ── Section ──────────────────────────────────────────────────────── */
+.bc-section { }
+
+.bc-section-header {
+  display: flex; align-items: center; gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 2px solid var(--brand);
+}
+.bc-section-icon {
+  width: 30px; height: 30px;
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.bc-icon--flight   { background: #EEF2FF; color: var(--brand); }
+.bc-icon--hotel    { background: #D1FAE5; color: #065F46; }
+.bc-icon--transfer { background: #F3E8FF; color: #6D28D9; }
+.bc-icon--activity { background: #FEF3C7; color: #92400E; }
+
+.bc-section-title {
+  font-size: 0.8rem; font-weight: 900;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--brand);
+  flex: 1;
+}
+.bc-section-count {
+  font-size: 0.72rem; color: var(--text-muted);
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 20px; padding: 1px 8px; font-weight: 600;
+}
+
+.bc-items { display: flex; flex-direction: column; gap: 0; }
+
+.bc-item {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 0.6rem;
+  background: #FAFBFF;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.bc-item:last-child { margin-bottom: 0; }
+
+.bc-item-left { flex: 1; min-width: 0; }
+.bc-item-title {
+  font-size: 0.95rem; font-weight: 700; color: var(--text);
+  margin-bottom: 0.45rem;
+}
+.bc-item-details { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.4rem; }
+.bc-detail-pill {
+  background: var(--bg); color: var(--text-muted);
+  border: 1px solid var(--border); border-radius: 4px;
+  padding: 2px 8px; font-size: 0.72rem; font-weight: 500;
+}
+.bc-item-date {
+  display: flex; align-items: center; gap: 0.35rem;
+  font-size: 0.75rem; color: var(--text-muted); margin-top: 0.4rem;
+}
+.bc-item-notes {
+  font-size: 0.75rem; color: var(--text-muted);
+  margin-top: 0.35rem; font-style: italic;
+}
+
+.bc-item-price {
+  text-align: right; flex-shrink: 0;
+  padding-left: 1rem;
+  border-left: 1px solid var(--border);
+}
+.bc-price-val {
+  font-size: 1.15rem; font-weight: 800;
+  color: var(--brand); font-family: 'SF Mono', 'Fira Code', monospace;
+  letter-spacing: -0.02em;
+}
+.bc-price-label {
+  font-size: 0.65rem; color: var(--text-light);
+  font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+}
+
+
+/* ── Investment summary ───────────────────────────────────────────── */
+.bc-summary {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.bc-summary-title {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 0.8rem; font-weight: 900;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--brand); margin-bottom: 1.1rem;
+}
+
+.bc-summary-table { display: flex; flex-direction: column; gap: 0; }
+
+.bc-summary-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem; color: var(--text-muted);
+}
+.bc-sum-label { font-weight: 500; }
+.bc-sum-count { font-size: 0.72rem; }
+.bc-sum-val   { font-weight: 700; color: var(--text); font-family: 'SF Mono','Fira Code',monospace; }
+
+.bc-summary-total {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.85rem 0 0.6rem;
+  font-size: 1.05rem; font-weight: 900;
+  color: var(--text); letter-spacing: -0.01em;
+  border-top: 2px solid var(--brand);
+  margin-top: 0.25rem;
+}
+.bc-summary-total span:last-child { color: var(--brand); font-family: 'SF Mono','Fira Code',monospace; }
+
+.bc-summary-budget {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.5rem 0 0;
+  font-size: 0.8rem; color: var(--text-muted);
+}
+
+.bc-summary-note {
+  font-size: 0.72rem; color: var(--text-light);
+  margin-top: 0.85rem; padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  line-height: 1.6;
+}
+
+
+/* ── Empty state ──────────────────────────────────────────────────── */
+.bc-empty {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 0.75rem; padding: 3rem 1rem; text-align: center;
+  color: var(--text-muted);
+}
+.bc-empty p { font-size: 0.9rem; }
+.bc-empty-link { font-size: 0.85rem; font-weight: 600; color: var(--brand); }
+
+
+/* ── Footer ───────────────────────────────────────────────────────── */
+.bc-footer {
+  background: var(--brand-dark);
+  padding: 1.75rem 3rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 2rem; flex-wrap: wrap;
+}
+.bc-footer-brand { display: flex; align-items: center; gap: 0.75rem; }
+.bc-footer-logo {
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; flex-shrink: 0;
+}
+.bc-footer-name    { font-size: 0.9rem; font-weight: 700; color: #fff; }
+.bc-footer-tagline { font-size: 0.72rem; color: rgba(255,255,255,0.45); margin-top: 1px; }
+
+.bc-footer-meta {
+  text-align: right;
+  font-size: 0.78rem; color: rgba(255,255,255,0.55);
+  line-height: 1.7;
+}
+.bc-footer-meta strong { color: rgba(255,255,255,0.85); }
+.bc-footer-ref { font-size: 0.7rem; margin-top: 0.25rem; color: rgba(255,255,255,0.35); }
+
+
+/* ══════════════════════════════════════════════════════
+   PRINT STYLES
+   All color blocks use -webkit-print-color-adjust: exact
+   so Chrome / Edge render backgrounds faithfully in PDF
+══════════════════════════════════════════════════════ */
+@media print {
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html, body {
+    background: white;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Hide all non-print elements */
+  .no-print,
+  .action-bar { display: none !important; }
+
+  /* Remove screen chrome from brochure wrapper */
+  .brochure {
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* Allow cover to span full page width */
+  .bc-cover { min-height: 280px; }
+
+  /* Tighter body padding on print */
+  .bc-body { padding: 1.5cm 2cm; gap: 1.5rem; }
+
+  /* Keep items together, avoid splitting across pages */
+  .bc-item,
+  .bc-section,
+  .bc-summary { page-break-inside: avoid; break-inside: avoid; }
+
+  /* Force new page before summary if it would overflow */
+  .bc-summary { page-break-before: auto; }
+
+  /* Route banner */
+  .bc-route-banner { padding: 0.9rem 2cm; }
+
+  /* Footer always at bottom of last page */
+  .bc-footer { page-break-inside: avoid; break-inside: avoid; }
+}
+
+/* State when JS-triggered print is in progress */
+body.is-printing .action-bar { display: none !important; }

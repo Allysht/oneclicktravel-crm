@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Platforms — OneClick Travel CRM</title>
+  <%- include('partials/head') %>
+</head>
+<body class="crm-body">
+  <div class="crm-layout">
+    <%- include('partials/sidebar', { page: 'platforms', user: user }) %>
+
+    <div class="crm-main">
+      <%- include('partials/topbar', {
+        title: 'Platforms & Integrations',
+        breadcrumb: [{ label: 'Home', href: '/dashboard' }, { label: 'Platforms' }]
+      }) %>
+
+      <div class="crm-content">
+
+        <!-- Overview stats -->
+        <div class="plat-overview">
+          <div class="plat-ov-stat">
+            <div class="plat-ov-icon" style="background:#D1FAE5;color:#065F46">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <div class="plat-ov-val"><%= platforms.connected.length %></div>
+              <div class="plat-ov-label">Connected</div>
+            </div>
+          </div>
+          <div class="plat-ov-divider"></div>
+          <div class="plat-ov-stat">
+            <div class="plat-ov-icon" style="background:#EEF2FF;color:#4F46E5">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <div>
+              <div class="plat-ov-val"><%= platforms.available.length %></div>
+              <div class="plat-ov-label">Available</div>
+            </div>
+          </div>
+          <div class="plat-ov-divider"></div>
+          <div class="plat-ov-stat">
+            <div class="plat-ov-icon" style="background:#FEF3C7;color:#92400E">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <div class="plat-ov-val"><%= summary.totalCalls.toLocaleString() %></div>
+              <div class="plat-ov-label">API calls this month</div>
+            </div>
+          </div>
+          <div class="plat-ov-divider"></div>
+          <div class="plat-ov-stat">
+            <div class="plat-ov-icon" style="background:#FCE7F3;color:#9D174D">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <div class="plat-ov-val">$<%= summary.totalRevenue.toLocaleString() %></div>
+              <div class="plat-ov-label">Revenue via platforms</div>
+            </div>
+          </div>
+          <div class="plat-ov-divider"></div>
+          <div class="plat-ov-stat">
+            <div class="plat-ov-icon" style="background:#D1FAE5;color:#065F46">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><rect x="20" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="13" y="9" width="4" height="11" rx="1" fill="currentColor"/><rect x="6" y="12" width="4" height="8" rx="1" fill="currentColor"/></svg>
+            </div>
+            <div>
+              <div class="plat-ov-val"><%= summary.totalBookings %></div>
+              <div class="plat-ov-label">Bookings this month</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Connected ─────────────────────────────────────────── -->
+        <div class="plat-section-header">
+          <h2 class="plat-section-title">
+            <span class="plat-status-dot live"></span>
+            Connected Platforms
+          </h2>
+          <span class="plat-section-sub"><%= platforms.connected.length %> active integration<%= platforms.connected.length !== 1 ? 's' : '' %></span>
+        </div>
+
+        <div class="plat-connected-grid">
+          <% platforms.connected.forEach(function(p) { %>
+            <div class="plat-card connected-card">
+
+              <!-- Card header -->
+              <div class="pc-header">
+                <div class="pc-logo" style="background:<%= p.bg %>;color:<%= p.color %>"><%= p.abbr %></div>
+                <div class="pc-head-info">
+                  <div class="pc-name"><%= p.name %></div>
+                  <div class="pc-tagline"><%= p.tagline %></div>
+                </div>
+                <div class="pc-status-badge <%= p.status === 'live' ? 'live' : 'degraded' %>">
+                  <span class="pc-status-dot"></span>
+                  <%= p.status === 'live' ? 'Live' : 'Degraded' %>
+                </div>
+              </div>
+
+              <!-- Description -->
+              <p class="pc-desc"><%= p.description %></p>
+
+              <!-- Services -->
+              <div class="pc-services">
+                <% p.services.forEach(function(svc) { %>
+                  <span class="pc-svc-tag"><%= svc %></span>
+                <% }) %>
+              </div>
+
+              <!-- Stats row -->
+              <div class="pc-stats">
+                <div class="pc-stat">
+                  <div class="pc-stat-val"><%= p.stats.bookings %></div>
+                  <div class="pc-stat-label">Bookings</div>
+                </div>
+                <div class="pc-stat-div"></div>
+                <div class="pc-stat">
+                  <div class="pc-stat-val">$<%= p.stats.revenue.toLocaleString() %></div>
+                  <div class="pc-stat-label">Revenue</div>
+                </div>
+                <div class="pc-stat-div"></div>
+                <div class="pc-stat">
+                  <div class="pc-stat-val"><%= p.stats.calls.toLocaleString() %></div>
+                  <div class="pc-stat-label">API calls</div>
+                </div>
+              </div>
+
+              <!-- Credentials -->
+              <div class="pc-credentials">
+                <div class="pc-cred-row">
+                  <span class="pc-cred-key">API Key</span>
+                  <span class="pc-cred-val mono"><%= p.apiKey %></span>
+                  <button class="pc-copy-btn" onclick="copyKey('<%= p.apiKey %>', this)" title="Copy API key">
+                    <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  </button>
+                </div>
+                <div class="pc-cred-row">
+                  <span class="pc-cred-key">Endpoint</span>
+                  <span class="pc-cred-val mono"><%= p.endpoint %></span>
+                  <span class="pc-env-badge"><%= p.environment %></span>
+                </div>
+                <div class="pc-cred-row">
+                  <span class="pc-cred-key">Rate limit</span>
+                  <span class="pc-cred-val"><%= p.rateLimit %></span>
+                </div>
+              </div>
+
+              <!-- Uptime -->
+              <div class="pc-uptime-section">
+                <div class="pc-uptime-header">
+                  <span class="pc-uptime-label">Uptime (last 30 days)</span>
+                  <span class="pc-uptime-pct" style="color:<%= p.uptime > 99 ? 'var(--success)' : 'var(--warning)' %>"><%= p.uptime %>%</span>
+                </div>
+                <div class="pc-uptime-bars">
+                  <% p.uptimeBars.forEach(function(bar) { %>
+                    <div class="ub <%= bar === 1 ? 'ub-up' : bar === 0.5 ? 'ub-degraded' : 'ub-down' %>"></div>
+                  <% }) %>
+                </div>
+                <div class="pc-uptime-footer">
+                  <span>30 days ago</span>
+                  <span>Last sync: <%= p.lastSync %></span>
+                  <span>Today</span>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="pc-actions">
+                <button class="pc-btn pc-btn-secondary" onclick="openSettings('<%= p.id %>')">
+                  <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor" stroke-width="2"/></svg>
+                  Settings
+                </button>
+                <button class="pc-btn pc-btn-secondary" onclick="testConnection('<%= p.id %>', this)">
+                  <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Test Connection
+                </button>
+                <button class="pc-btn pc-btn-danger" onclick="confirmDisconnect('<%= p.name %>')">
+                  Disconnect
+                </button>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+
+        <!-- ── Available ──────────────────────────────────────────── -->
+        <div class="plat-section-header" style="margin-top:0.5rem">
+          <h2 class="plat-section-title">
+            <span class="plat-status-dot inactive"></span>
+            Available Platforms
+          </h2>
+          <span class="plat-section-sub">Connect additional platforms to expand your inventory</span>
+        </div>
+
+        <div class="plat-available-grid">
+          <% platforms.available.forEach(function(p) { %>
+            <div class="avail-card">
+              <div class="avail-card-top">
+                <div class="avail-logo" style="background:<%= p.bg %>;color:<%= p.color %>"><%= p.abbr %></div>
+                <div class="avail-head">
+                  <div class="avail-name-row">
+                    <span class="avail-name"><%= p.name %></span>
+                    <% if (p.popularity) { %>
+                      <span class="avail-popular-badge"><%= p.popularity %></span>
+                    <% } %>
+                  </div>
+                  <div class="avail-tagline"><%= p.tagline %></div>
+                </div>
+              </div>
+              <p class="avail-desc"><%= p.description %></p>
+              <div class="avail-services">
+                <% p.services.slice(0, 4).forEach(function(svc) { %>
+                  <span class="pc-svc-tag"><%= svc %></span>
+                <% }) %>
+                <% if (p.services.length > 4) { %>
+                  <span class="pc-svc-tag avail-more">+<%= p.services.length - 4 %></span>
+                <% } %>
+              </div>
+              <button class="avail-connect-btn" onclick="openConnectModal('<%= p.id %>', '<%= p.name %>')">
+                Connect
+                <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          <% }) %>
+        </div>
+
+        <!-- ── API Usage ──────────────────────────────────────────── -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">API Usage Log</h3>
+              <p class="panel-sub">Recent platform activity across all connected integrations</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Platform</th>
+                  <th>Endpoint</th>
+                  <th>Method</th>
+                  <th>Status</th>
+                  <th>Latency</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="text-muted mono">2026-05-30 14:32:07</td>
+                  <td><span class="platform-tag tbo">TBO</span></td>
+                  <td class="mono text-muted">/flights/search</td>
+                  <td><span class="method-badge post">POST</span></td>
+                  <td><span class="status-badge confirmed">200 OK</span></td>
+                  <td class="mono text-muted">148 ms</td>
+                </tr>
+                <tr>
+                  <td class="text-muted mono">2026-05-30 14:31:54</td>
+                  <td><span class="platform-tag wizz">Wizzair</span></td>
+                  <td class="mono text-muted">/flights/availability</td>
+                  <td><span class="method-badge post">POST</span></td>
+                  <td><span class="status-badge confirmed">200 OK</span></td>
+                  <td class="mono text-muted">224 ms</td>
+                </tr>
+                <tr>
+                  <td class="text-muted mono">2026-05-30 14:31:12</td>
+                  <td><span class="platform-tag tbo">TBO</span></td>
+                  <td class="mono text-muted">/hotels/search</td>
+                  <td><span class="method-badge post">POST</span></td>
+                  <td><span class="status-badge confirmed">200 OK</span></td>
+                  <td class="mono text-muted">312 ms</td>
+                </tr>
+                <tr>
+                  <td class="text-muted mono">2026-05-30 14:29:45</td>
+                  <td><span class="platform-tag tbo">TBO</span></td>
+                  <td class="mono text-muted">/bookings/create</td>
+                  <td><span class="method-badge post">POST</span></td>
+                  <td><span class="status-badge confirmed">201 Created</span></td>
+                  <td class="mono text-muted">891 ms</td>
+                </tr>
+                <tr>
+                  <td class="text-muted mono">2026-05-30 14:28:30</td>
+                  <td><span class="platform-tag wizz">Wizzair</span></td>
+                  <td class="mono text-muted">/bookings/IT-04038</td>
+                  <td><span class="method-badge get">GET</span></td>
+                  <td><span class="status-badge confirmed">200 OK</span></td>
+                  <td class="mono text-muted">95 ms</td>
+                </tr>
+                <tr>
+                  <td class="text-muted mono">2026-05-30 14:25:18</td>
+                  <td><span class="platform-tag wizz">Wizzair</span></td>
+                  <td class="mono text-muted">/seats/select</td>
+                  <td><span class="method-badge post">POST</span></td>
+                  <td><span class="status-badge cancelled">503 Error</span></td>
+                  <td class="mono text-muted">5,002 ms</td>
+                </tr>
+                <tr>
+                  <td class="text-muted mono">2026-05-30 14:24:09</td>
+                  <td><span class="platform-tag tbo">TBO</span></td>
+                  <td class="mono text-muted">/transfers/search</td>
+                  <td><span class="method-badge post">POST</span></td>
+                  <td><span class="status-badge confirmed">200 OK</span></td>
+                  <td class="mono text-muted">178 ms</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div><!-- /crm-content -->
+    </div><!-- /crm-main -->
+  </div><!-- /crm-layout -->
+
+  <!-- ── Connect Modal ─────────────────────────────────────────── -->
+  <div class="pm-backdrop" id="connectBackdrop" onclick="closeConnectModal(event)">
+    <div class="pm-dialog" id="connectDialog">
+      <div class="pm-header">
+        <div class="pm-header-left">
+          <div class="pm-header-logo" id="connectLogo"></div>
+          <div>
+            <h3 id="connectTitle">Connect Platform</h3>
+            <p class="pm-header-sub">Enter your API credentials to connect this platform</p>
+          </div>
+        </div>
+        <button class="pm-close" onclick="closeConnectModal()">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="pm-body">
+        <div class="pm-field">
+          <label>API Key / Access Token</label>
+          <div class="pm-input-wrap">
+            <input type="password" id="connectApiKey" placeholder="sk_live_••••••••••••••••••••" autocomplete="off" />
+            <button class="pm-toggle-vis" onclick="toggleVisibility('connectApiKey', this)" type="button">
+              <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="pm-field">
+          <label>API Secret <span class="pm-optional">(if required)</span></label>
+          <input type="password" id="connectSecret" placeholder="Optional — leave blank if not needed" autocomplete="off" />
+        </div>
+        <div class="pm-field">
+          <label>Environment</label>
+          <div class="pm-env-toggle">
+            <button class="pm-env-btn active" onclick="setEnv('sandbox', this)">Sandbox</button>
+            <button class="pm-env-btn" onclick="setEnv('production', this)">Production</button>
+          </div>
+        </div>
+        <div class="pm-field">
+          <label>Webhook URL <span class="pm-optional">(optional)</span></label>
+          <input type="url" id="connectWebhook" value="https://crm.oneclicktravel.com/hooks/" placeholder="https://your-domain.com/webhook" />
+        </div>
+        <div class="pm-test-bar" id="testBar" style="display:none">
+          <div class="pm-test-result" id="testResult"></div>
+        </div>
+      </div>
+      <div class="pm-footer">
+        <button class="btn-secondary" onclick="testAPIConnection()">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Test Connection
+        </button>
+        <div style="display:flex;gap:0.5rem">
+          <button class="btn-secondary" onclick="closeConnectModal()">Cancel</button>
+          <button class="btn-primary" onclick="doConnect()">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Connect Platform
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Settings Modal ────────────────────────────────────────── -->
+  <div class="pm-backdrop" id="settingsBackdrop" onclick="closeSettingsModal(event)">
+    <div class="pm-dialog">
+      <div class="pm-header">
+        <div class="pm-header-left">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor" stroke-width="2"/></svg>
+          <div><h3>Platform Settings</h3><p class="pm-header-sub">Manage credentials and configuration</p></div>
+        </div>
+        <button class="pm-close" onclick="closeSettingsModal()">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="pm-body">
+        <div class="pm-field">
+          <label>API Key</label>
+          <div class="pm-input-wrap">
+            <input type="password" value="sk_live_tbo_supersecretkey4f2a" autocomplete="off" id="settingsKey" />
+            <button class="pm-toggle-vis" onclick="toggleVisibility('settingsKey', this)" type="button">
+              <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="pm-field">
+          <label>Webhook URL</label>
+          <input type="url" value="https://crm.oneclicktravel.com/hooks/tbo" />
+        </div>
+        <div class="pm-field">
+          <label>Request timeout</label>
+          <div style="display:flex;align-items:center;gap:0.5rem">
+            <input type="number" value="30" style="width:80px" />
+            <span style="font-size:0.83rem;color:var(--text-muted)">seconds</span>
+          </div>
+        </div>
+        <div class="pm-toggle-row">
+          <div>
+            <div class="pm-toggle-label">Auto-retry failed requests</div>
+            <div class="pm-toggle-sub">Retry up to 3 times on 5xx errors</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="pm-toggle-row">
+          <div>
+            <div class="pm-toggle-label">Log all API calls</div>
+            <div class="pm-toggle-sub">Record every request for debugging</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="pm-danger-zone">
+          <div class="pm-danger-title">Danger Zone</div>
+          <button class="pm-danger-btn" onclick="confirmDisconnect('this platform')">Disconnect this platform</button>
+        </div>
+      </div>
+      <div class="pm-footer">
+        <button class="btn-secondary" onclick="closeSettingsModal()">Cancel</button>
+        <button class="btn-primary" onclick="closeSettingsModal();showToast('Settings saved')">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ── Modal helpers ───────────────────────────────────────────────────
+function openConnectModal(id, name) {
+  document.getElementById('connectTitle').textContent = 'Connect ' + name;
+  document.getElementById('connectLogo').textContent = id.slice(0,2).toUpperCase();
+  document.getElementById('connectBackdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeConnectModal(e) {
+  if (e && e.target !== document.getElementById('connectBackdrop')) return;
+  document.getElementById('connectBackdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function openSettings(id) {
+  document.getElementById('settingsBackdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeSettingsModal(e) {
+  if (e && e.target !== document.getElementById('settingsBackdrop')) return;
+  document.getElementById('settingsBackdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeConnectModal();
+    document.getElementById('settingsBackdrop').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+});
+
+// ── Connect form ────────────────────────────────────────────────────
+let currentEnv = 'sandbox';
+function setEnv(env, btn) {
+  currentEnv = env;
+  document.querySelectorAll('.pm-env-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function toggleVisibility(inputId, btn) {
+  const input = document.getElementById(inputId);
+  input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+async function testAPIConnection() {
+  const bar = document.getElementById('testBar');
+  const res = document.getElementById('testResult');
+  bar.style.display = 'flex';
+  res.className = 'pm-test-result pm-test-loading';
+  res.innerHTML = '<div class="pm-test-spinner"></div> Testing connection…';
+  await new Promise(r => setTimeout(r, 1800));
+  const key = document.getElementById('connectApiKey').value;
+  if (!key) {
+    res.className = 'pm-test-result pm-test-error';
+    res.innerHTML = '<svg width="14" height="14" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Please enter an API key first';
+  } else {
+    res.className = 'pm-test-result pm-test-success';
+    res.innerHTML = '<svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Connection successful — credentials are valid';
+  }
+}
+
+async function doConnect() {
+  const key = document.getElementById('connectApiKey').value;
+  if (!key) { showToast('Please enter an API key', 'error'); return; }
+  const name = document.getElementById('connectTitle').textContent.replace('Connect ', '');
+  await new Promise(r => setTimeout(r, 1200));
+  document.getElementById('connectBackdrop').classList.remove('open');
+  document.body.style.overflow = '';
+  showToast(`${name} connected successfully`);
+}
+
+// ── Test connection (connected card) ────────────────────────────────
+async function testConnection(id, btn) {
+  const orig = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<div class="btn-spinner"></div> Testing…';
+  await new Promise(r => setTimeout(r, 1600));
+  btn.innerHTML = '<svg width="13" height="13" fill="none" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Connected ✓';
+  btn.style.color = 'var(--success)';
+  setTimeout(() => { btn.disabled = false; btn.innerHTML = orig; btn.style.color = ''; }, 2500);
+}
+
+// ── Copy key ────────────────────────────────────────────────────────
+function copyKey(key, btn) {
+  const clean = key.replace(/•/g, '').trim();
+  navigator.clipboard?.writeText(clean).catch(() => {});
+  const orig = btn.innerHTML;
+  btn.innerHTML = '<svg width="13" height="13" fill="none" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  btn.style.color = 'var(--success)';
+  setTimeout(() => { btn.innerHTML = orig; btn.style.color = ''; }, 1800);
+  showToast('API key copied');
+}
+
+// ── Disconnect ──────────────────────────────────────────────────────
+function confirmDisconnect(name) {
+  if (confirm(`Disconnect ${name}? This will stop all active integrations.`)) {
+    showToast(`${name} disconnected`, 'error');
+  }
+}
+
+// ── Toast ────────────────────────────────────────────────────────────
+function showToast(msg, type = 'success') {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = `toast toast--${type}`;
+  t.innerHTML = type === 'success'
+    ? `<svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${msg}`
+    : `<svg width="15" height="15" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>${msg}`;
+  c.appendChild(t);
+  setTimeout(() => t.classList.add('toast--show'), 10);
+  setTimeout(() => { t.classList.remove('toast--show'); setTimeout(() => t.remove(), 300); }, 3500);
+}
+</script>
+</body>
+</html>
